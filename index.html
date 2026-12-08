@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Lost & Found — Report, search, and recover lost and found items across your college campus.">
+  <title>Campus Lost &amp; Found — College Item Recovery Board</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231d4ed8'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s7-5.5 7-12a7 7 0 1 0-14 0c0 6.5 7 12 7 12Z"/>
+            <circle cx="12" cy="10" r="2.75"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Campus Lost &amp; Found</h1>
+          <p class="brand-subtitle">Official College Item Recovery &amp; Reporting Board</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="#report-section" class="btn btn-primary btn-sm mobile-jump-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Report Item</span>
+        </a>
+        <button type="button" id="reset-demo-btn" class="btn btn-ghost btn-sm" title="Restore the 10 initial sample items">
+          Reset Sample Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="main-content" class="container main-content">
+    <section class="stats-section" aria-labelledby="stats-heading">
+      <h2 id="stats-heading" class="sr-only">Dashboard Statistics</h2>
+      <div class="stats-grid">
+        <article class="stat-card stat-card--total">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="16" rx="2"/>
+              <path d="M8 9h8M8 13h5"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <p class="stat-label">Total Items</p>
+            <p class="stat-value" id="stat-total">0</p>
+          </div>
+        </article>
+
+        <article class="stat-card stat-card--lost">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <p class="stat-label">Lost Items</p>
+            <p class="stat-value" id="stat-lost">0</p>
+          </div>
+        </article>
+
+        <article class="stat-card stat-card--found">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <p class="stat-label">Found Items</p>
+            <p class="stat-value" id="stat-found">0</p>
+          </div>
+        </article>
+
+        <article class="stat-card stat-card--returned">
+          <div class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="stat-body">
+            <p class="stat-label">Returned Items</p>
+            <p class="stat-value" id="stat-returned">0</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <section id="report-section" class="report-panel card" aria-labelledby="form-heading">
+        <div class="panel-header">
+          <h2 id="form-heading" class="panel-title">Report an Item</h2>
+          <p class="panel-subtitle">Post a lost or found item on the campus board. All contacts use email only.</p>
+        </div>
+
+        <div id="form-feedback" class="form-alert" role="alert" aria-live="assertive" hidden></div>
+
+        <form id="report-form" novalidate>
+          <fieldset class="form-group">
+            <legend class="form-label">Status <span class="required-mark" aria-hidden="true">*</span></legend>
+            <div class="status-radio-group" id="status-group" role="radiogroup" aria-describedby="error-status">
+              <label class="status-choice status-choice--lost">
+                <input type="radio" name="status" value="lost" required aria-required="true">
+                <span class="status-choice-box">
+                  <span class="status-dot status-dot--lost" aria-hidden="true"></span>
+                  <span>I Lost This</span>
+                </span>
+              </label>
+              <label class="status-choice status-choice--found">
+                <input type="radio" name="status" value="found" required aria-required="true">
+                <span class="status-choice-box">
+                  <span class="status-dot status-dot--found" aria-hidden="true"></span>
+                  <span>I Found This</span>
+                </span>
+              </label>
+            </div>
+            <p class="field-error" id="error-status" hidden></p>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="item-name" class="form-label">Item Name <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="item-name"
+              name="name"
+              class="form-control"
+              placeholder="e.g., Apple AirPods Pro, Student ID Card"
+              maxlength="80"
+              autocomplete="off"
+              required
+              aria-required="true"
+              aria-describedby="error-name"
+            >
+            <p class="field-error" id="error-name" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="item-category" class="form-label">Category <span class="required-mark" aria-hidden="true">*</span></label>
+            <select
+              id="item-category"
+              name="category"
+              class="form-control"
+              required
+              aria-required="true"
+              aria-describedby="error-category"
+            >
+              <option value="">Select a category</option>
+            </select>
+            <p class="field-error" id="error-category" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="item-description" class="form-label">Description <span class="required-mark" aria-hidden="true">*</span></label>
+              <span id="desc-counter" class="char-counter" aria-live="off">0 / 500</span>
+            </div>
+            <textarea
+              id="item-description"
+              name="description"
+              class="form-control"
+              rows="3"
+              maxlength="500"
+              placeholder="Describe color, brand, stickers, or identifying marks..."
+              required
+              aria-required="true"
+              aria-describedby="hint-description error-description"
+            ></textarea>
+            <p class="field-hint" id="hint-description">Add helpful details without including any phone numbers.</p>
+            <p class="field-error" id="error-description" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="item-location" class="form-label">Location Lost or Found <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="item-location"
+              name="location"
+              class="form-control"
+              list="campus-locations"
+              placeholder="e.g., Main Library, 2nd Floor"
+              maxlength="100"
+              autocomplete="off"
+              required
+              aria-required="true"
+              aria-describedby="error-location"
+            >
+            <datalist id="campus-locations">
+              <option value="Main Library"></option>
+              <option value="Student Union"></option>
+              <option value="Science Hall"></option>
+              <option value="Engineering Building"></option>
+              <option value="Campus Recreation Center"></option>
+              <option value="Campus Dining Commons"></option>
+              <option value="Founders Auditorium"></option>
+              <option value="North Quad Walkway"></option>
+            </datalist>
+            <p class="field-error" id="error-location" hidden></p>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="item-date" class="form-label">Date <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="date"
+                id="item-date"
+                name="date"
+                class="form-control"
+                required
+                aria-required="true"
+                aria-describedby="error-date"
+              >
+              <p class="field-error" id="error-date" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="item-email" class="form-label">Contact Email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input
+                type="email"
+                id="item-email"
+                name="contactEmail"
+                class="form-control"
+                placeholder="name@campus.edu"
+                maxlength="120"
+                autocomplete="email"
+                required
+                aria-required="true"
+                aria-describedby="hint-email error-email"
+              >
+              <p class="field-hint" id="hint-email">Email only — no phone numbers.</p>
+              <p class="field-error" id="error-email" hidden></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="submit-report-btn">
+              Submit Report
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="board-panel" aria-labelledby="board-heading">
+        <div class="board-header">
+          <div>
+            <h2 id="board-heading" class="panel-title">Campus Item Board</h2>
+            <p id="results-count" class="results-count" aria-live="polite">Loading items…</p>
+          </div>
+        </div>
+
+        <div class="controls-bar card">
+          <div class="search-box">
+            <label for="search-input" class="sr-only">Search items by name or description</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search by item name or description…"
+              autocomplete="off"
+            >
+            <button type="button" id="clear-search-btn" class="search-clear-btn" aria-label="Clear search query" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="filters-row">
+            <div class="status-filter-group" role="group" aria-label="Filter items by status">
+              <button type="button" class="filter-pill is-active" data-status-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-status-filter="lost" aria-pressed="false">Lost</button>
+              <button type="button" class="filter-pill" data-status-filter="found" aria-pressed="false">Found</button>
+              <button type="button" class="filter-pill" data-status-filter="returned" aria-pressed="false">Returned</button>
+            </div>
+
+            <div class="select-filters">
+              <div class="select-wrap">
+                <label for="category-filter" class="sr-only">Filter by category</label>
+                <select id="category-filter" class="form-control form-control--sm">
+                  <option value="all">All Categories</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <label for="sort-filter" class="sr-only">Sort items</label>
+                <select id="sort-filter" class="form-control form-control--sm">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="name">Name (A–Z)</option>
+                </select>
+              </div>
+
+              <button type="button" id="clear-filters-btn" class="btn btn-ghost btn-sm" hidden>
+                Clear Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="items-grid" class="items-grid"></div>
+
+        <div id="empty-state" class="empty-state card" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
+            </svg>
+          </div>
+          <h3 id="empty-state-title" class="empty-state-title">No items found</h3>
+          <p id="empty-state-message" class="empty-state-message">Try adjusting your search or filter selections.</p>
+          <button type="button" id="empty-state-action" class="btn btn-secondary btn-sm">Clear Search &amp; Filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Campus Lost &amp; Found Board — Data is saved locally in your browser via <code>localStorage</code>.</p>
+      <p class="footer-note">Privacy reminder: Use campus email contacts only; do not share phone numbers.</p>
+    </div>
+  </footer>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-desc">
+    <div class="dialog-content">
+      <h2 id="dialog-title" class="dialog-title">Reset Sample Data?</h2>
+      <p id="dialog-desc" class="dialog-desc">This will replace your current board items with the 10 initial sample items. Any newly added reports or status updates will be cleared.</p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel-btn" class="btn btn-secondary btn-sm">Cancel</button>
+        <button type="button" id="dialog-confirm-btn" class="btn btn-primary btn-sm">Reset Items</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/validation.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
