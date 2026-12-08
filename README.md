@@ -27,21 +27,34 @@ A modern, responsive, accessible college lost-and-found board built with semanti
 
 ```text
 .
-├── .gitignore          # Excludes OS, editor, cache, log, and dependency files
-├── index.html          # Semantic HTML layout and form/board markup
+├── .gitignore                  # Excludes OS, editor, cache, log, and dependency files
+├── index.html                  # Semantic HTML layout and form/board markup
 ├── css/
-│   └── styles.css      # Responsive styling, accessible contrast, and card/toast UI
+│   └── styles.css              # Responsive styling, accessible contrast, and card/toast UI
 ├── js/
-│   ├── data.js         # Categories, date helpers, and 10 initial sample items
-│   ├── validation.js   # Form validation rules and email-only enforcement
-│   ├── storage.js      # localStorage persistence, stats calculation, filtering/sorting
-│   └── app.js          # DOM rendering, form handling, filters, and toast notifications
+│   ├── data.js                 # Categories, date helpers, and 10 initial sample items
+│   ├── validation.js           # Form validation rules and email-only enforcement
+│   ├── storage.js              # localStorage persistence, stats calculation, filtering/sorting
+│   └── app.js                  # DOM rendering, form handling, filters, and toast notifications
 ├── tests/
-│   ├── unit.test.js    # Automated Node unit tests (validation, storage, stats, filters)
-│   └── ui.test.js      # HTML accessibility & app.js DOM integration tests
-├── TESTING.md          # Step 3 manual testing checklist, classmate test cases & templates
-└── README.md           # Project documentation
+│   ├── unit.test.js            # Automated Node unit tests (validation, storage, stats, filters)
+│   └── ui.test.js              # HTML accessibility & app.js DOM integration tests
+├── evidence/
+│   ├── EVIDENCE_CHECKLIST.md   # Screenshot & 60s demo checklist and capture status
+│   ├── UAT-Tester-1.md         # Classmate 1 UAT record template
+│   ├── UAT-Tester-2.md         # Classmate 2 UAT record template
+│   ├── UAT-Tester-3.md         # Classmate 3 UAT record template
+│   ├── 01-homepage.png         # Captured live browser screenshots (01–09)
+│   └── demo-60s.mp4            # 60-second live browser walkthrough recording
+├── TESTING.md                  # Step 3 manual testing checklist, classmate cases & bugs log
+├── SUBMISSION_DRAFT.md         # OFED Brief 1 submission report draft
+└── README.md                   # Project documentation
 ```
+
+## Live Demo
+
+- **GitHub Pages**: https://mokshith1222.github.io/ofed-internship-project/
+- **Repository**: https://github.com/mokshith1222/ofed-internship-project
 
 ## Setup Instructions
 
@@ -84,7 +97,7 @@ See [TESTING.md](TESTING.md) for the manual feature checklist, 10-sample-item ve
 Requires Node.js (v18+ recommended):
 
 ```bash
-node --test tests/
+node --test tests/unit.test.js tests/ui.test.js
 ```
 
 ## Limitations

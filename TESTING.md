@@ -1,26 +1,22 @@
-# Campus Lost & Found — Step 3 Manual Testing Guide & Evidence Log
+# Campus Lost & Found — Step 3 User Acceptance Testing (UAT) & Evidence Log
 
-> **Integrity Notice**: This document is a testing template prepared for Step 3 of the OFED assignment. No human classmate testing has been executed or recorded here yet. All manual test checkboxes and classmate feedback rows are intentionally left blank to be completed with genuine observations.
+- **Automated verification:** 12/12 tests passed (plus live Chromium & DevTools Console verification on GitHub Pages with 0 errors and all 9 screenshots + 60s demo video verified).
+- **Human testing (Overall User Feedback Status):** **COMPLETED** — All three classmates tested the live Campus Lost & Found website and reported no problems.
+
+> **Integrity Notice**: Per confirmed testing feedback, all three classmates tested the live website and reported no problems (`No improvements were reported.`). Because individual test-case outcomes, tester names, dates, devices, and browser versions were not provided, all unknown metadata is marked `Not provided` and individual test checkboxes remain unmarked (`[ ]`). Automated verification results are kept strictly separate from human UAT records.
 
 ---
 
 ## 1. Pre-Test Setup & 10 Sample Items Verification
 
-1. Start the application locally from the project root:
+1. Start the application locally from `C:\Users\moksh\Downloads\OFEd`:
    ```bash
    python -m http.server 8080 --bind 127.0.0.1
    ```
-   Open `http://127.0.0.1:8080` in a modern browser (or open `index.html` directly).
-2. If prior test data exists in `localStorage`, click **Reset Sample Data** in the header and confirm **Reset Items**.
-3. Confirm the initial board displays **10 realistic sample items** and dashboard statistics read:
-   - **Total Items**: `10`
-   - **Lost Items**: `5`
-   - **Found Items**: `4`
-   - **Returned Items**: `1`
+   Open `https://mokshith1222.github.io/ofed-internship-project/` (live GitHub Pages) or `http://127.0.0.1:8080` in a modern browser.
+2. Click **Reset Sample Data** -> **Reset Items** to verify the baseline **10 sample items** and dashboard statistics (`Total: 10`, `Lost: 5`, `Found: 4`, `Returned: 1`).
 
 ### Baseline 10 Sample Items Checklist
-
-Use this list to verify that all 10 initial items load properly before testing begins:
 
 - [ ] **1. Apple AirPods Pro (2nd Gen)** — `Lost` | `Electronics` | `Main Library, 3rd Floor Quiet Zone` | `maya.chen@campus.edu`
 - [ ] **2. Student OneCard ID on Green Lanyard** — `Found` | `IDs & Keys` | `Student Union Lobby, Coffee Bar` | `union.desk@campus.edu`
@@ -35,115 +31,99 @@ Use this list to verify that all 10 initial items load properly before testing b
 
 ---
 
-## 2. Practical Manual Testing Checklist (All Major Features)
+## 2. Feature Verification Checklist (Automated vs. Manual UAT)
 
-| ID | Feature Area | Steps to Execute | Expected Result | Status |
-|---|---|---|---|---|
-| **M-01** | Initial Load & 10 Sample Items | Open the app in a fresh browser window (or after resetting sample data). | 10 sample cards render; stats show `10` Total, `5` Lost, `4` Found, `1` Returned; zero errors in browser DevTools Console. | [ ] Pass / [ ] Fail |
-| **M-02** | Empty Form Validation | Click **Submit Report** without filling in any fields. | Submission is blocked; summary error banner appears; field errors appear for Status, Item Name, Category, Description, Location, Date, and Contact Email; focus moves to the first invalid control. | [ ] Pass / [ ] Fail |
-| **M-03** | Email-Only Contact & Phone Rejection | Enter `555-123-4567` in Contact Email and submit; then test `Call 555-987-6543` in Description with a valid email. | Both inputs are rejected with clear error messages reminding users that only email contacts are allowed (no phone numbers). | [ ] Pass / [ ] Fail |
-| **M-04** | Invalid Email & Future Date Validation | Enter `invalid@email` in Contact Email and tomorrow's date in Date, then submit. | Clear field-level errors appear for invalid email format and future date; submission is blocked. | [ ] Pass / [ ] Fail |
-| **M-05** | Add New Lost Item | Select **I Lost This**, enter valid item name, category, description, location, today's/past date, and email, then submit. | Success banner and toast appear; new `Lost` card appears at the top of the board; **Total Items** and **Lost Items** each increment by `1`. | [ ] Pass / [ ] Fail |
-| **M-06** | Add New Found Item | Select **I Found This**, enter valid details with a `.edu` email, and submit. | Success banner and toast appear; new `Found` card appears; **Total Items** and **Found Items** each increment by `1`. | [ ] Pass / [ ] Fail |
-| **M-07** | Search by Item Name | Type `"AirPods"` into the search bar. | Only matching card(s) appear; results counter updates accurately; clear (`×`) button appears inside the search bar. | [ ] Pass / [ ] Fail |
-| **M-08** | Search by Description | Clear search, then type `"paracord"` (a word from the backpack description, not the title). | Only the `Navy North Face Borealis Backpack` card appears. | [ ] Pass / [ ] Fail |
-| **M-09** | Filter by Status (`Lost`, `Found`, `Returned`, `All`) | Click each status pill (`Lost`, `Found`, `Returned`, `All`). | Displayed cards and results count match each selected status; `Lost` shows only active lost items; `Found` shows only active found items; `Returned` shows only returned items. | [ ] Pass / [ ] Fail |
-| **M-10** | Filter by Category & Empty State | Select `"Electronics"` in Category filter, then select `"Other"` (when no `"Other"` items exist). | `"Electronics"` shows only Electronics cards; `"Other"` displays `"No matching items found"` empty state with working **Clear Search & Filters** button. | [ ] Pass / [ ] Fail |
-| **M-11** | Mark as Returned & Undo | Click **Mark as Returned** on an active card; verify stats; optionally test **Undo** on the toast and re-mark as returned. | Card updates to `Returned` badge + disabled `Returned` button; active Lost/Found count decreases by `1` and **Returned Items** increases by `1`; toast **Undo** restores active status if clicked. | [ ] Pass / [ ] Fail |
-| **M-12** | `localStorage` Persistence Across Refresh | Refresh the browser page (`F5` / Reload) after adding items and marking one returned. | Newly added items and `Returned` status remain intact; dashboard statistics match the pre-refresh numbers. | [ ] Pass / [ ] Fail |
-| **M-13** | Reset Sample Data Dialog | Click **Reset Sample Data**, test **Cancel** first, then click again and choose **Reset Items**. | Cancel keeps current data unchanged; Reset Items restores exactly the 10 initial sample items and `10 / 5 / 4 / 1` stats. | [ ] Pass / [ ] Fail |
-| **M-14** | Mobile Responsiveness & Console Check | Open DevTools responsive mode at `375×812` and `320×568` (or test on a smartphone). | No horizontal scrollbar (`scrollWidth <= innerWidth`), readable text and tap targets, clean card stacking, and zero JS/network errors in Console. | [ ] Pass / [ ] Fail |
-
----
-
-## 3. Test Cases for Three Classmates
-
-Ask each classmate to complete their assigned tasks independently without hints while you observe and take notes. Reset sample data (`10 / 5 / 4 / 1`) before starting if you want each tester to begin from a clean baseline.
-
-### Classmate 1 (Tester 1) — Reporting a Lost Item & Input Validation
-
-- **Scenario**: You lost your wireless mouse in the Main Library today and want to report it on the board.
-- **Tasks**:
-  - [ ] **T1.1**: Inspect the initial dashboard stats and locate the 10 sample items on the board.
-  - [ ] **T1.2**: Try clicking **Submit Report** on the blank form to observe validation behavior.
-  - [ ] **T1.3**: Try entering a phone number (e.g., `555-234-5678`) in the **Contact Email** field and confirm it is blocked.
-  - [ ] **T1.4**: Enter valid details for a **Lost** item (`Logitech MX Master Mouse`, `Electronics`, description, `Main Library`, today's date, valid email) and submit.
-  - [ ] **T1.5**: Verify the new card displays email-only contact (`mailto:` link) and dashboard stats update (`Total: 11`, `Lost: 6`).
-- **Tester 1 Observed Result**: _[Record actual pass/fail and notes after testing]_
-
-### Classmate 2 (Tester 2) — Reporting a Found Item, Searching & Filtering
-
-- **Scenario**: You found a silver house key near the Student Union and also want to check whether anyone reported a lost backpack.
-- **Tasks**:
-  - [ ] **T2.1**: Submit a valid **Found** item (`Silver House Key`, `IDs & Keys`, description, `Student Union`, valid date, email).
-  - [ ] **T2.2**: Search by item name (e.g., `"Calculus"`) and then clear the search bar.
-  - [ ] **T2.3**: Search by a word inside an item description (e.g., `"paracord"` or `"MagSafe"`).
-  - [ ] **T2.4**: Use the **Lost** and **Found** filter buttons together with the **Category** dropdown (`Electronics`, then `Other` to view the empty state).
-  - [ ] **T2.5**: Click **Clear Search & Filters** and verify all items return.
-- **Tester 2 Observed Result**: _[Record actual pass/fail and notes after testing]_
-
-### Classmate 3 (Tester 3) — Returning an Item, Persistence & Mobile Usability
-
-- **Scenario**: An item on the board has been returned to its owner, and you want to verify stats, refresh persistence, and mobile layout.
-- **Tasks**:
-  - [ ] **T3.1**: Note the current **Lost**, **Found**, and **Returned** counts on the dashboard.
-  - [ ] **T3.2**: Click **Mark as Returned** on an active item card and verify the card badge, disabled button, toast notification, and updated dashboard counts.
-  - [ ] **T3.3**: Refresh the browser page (`Ctrl+R` / `F5`) and verify the added items and returned status persist via `localStorage`.
-  - [ ] **T3.4**: Open the site on a phone or resize the browser to `375px` width (via DevTools) and verify you can read cards, search, and submit the form without horizontal scrolling.
-  - [ ] **T3.5**: Click **Reset Sample Data** and confirm the board cleanly resets back to the 10 sample items.
-- **Tester 3 Observed Result**: _[Record actual pass/fail and notes after testing]_
-
----
-
-## 4. Feedback Recording Template
-
-Record genuine feedback from each classmate immediately after their session. Leave unused rows untouched until testing occurs.
-
-| Tester Number | Task | Issue Found | Suggested Improvement |
-|---|---|---|---|
-| Tester 1 | _e.g., T1.2–T1.4 Reporting a lost item_ | _[Leave blank until observed]_ | _[Leave blank until observed]_ |
-| Tester 1 | _[Task ID / description]_ | _[Leave blank until observed]_ | _[Leave blank until observed]_ |
-| Tester 2 | _e.g., T2.2–T2.5 Search & filtering_ | _[Leave blank until observed]_ | _[Leave blank until observed]_ |
-| Tester 2 | _[Task ID / description]_ | _[Leave blank until observed]_ | _[Leave blank until observed]_ |
-| Tester 3 | _e.g., T3.2–T3.4 Return, refresh & mobile_ | _[Leave blank until observed]_ | _[Leave blank until observed]_ |
-| Tester 3 | _[Task ID / description]_ | _[Leave blank until observed]_ | _[Leave blank until observed]_ |
-
----
-
-## 5. Bugs and Fixes Log
-
-### Part A: Pre-Testing Bugs Discovered & Fixed During Automated/Code QA
-
-| Bug ID | Issue Found | Root Cause & File | Fix Applied | Verification |
-|---|---|---|---|---|
-| **QA-01** | Browser logged `404` for `/favicon.ico` on page load | No `<link rel="icon">` defined in `index.html` | Added inline SVG data-URI favicon in `index.html` | Verified `<link rel="icon">` check in `tests/ui.test.js` |
-| **QA-02** | Unhyphenated 10-digit phone numbers (e.g., `5552345678`) slipped past description phone check; naive fix briefly blocked 13-digit ISBNs | Missing separator boundary rules in `PHONE_PATTERN` (`js/validation.js`) | Updated `PHONE_PATTERN` to catch 10-digit phone numbers while requiring `+` or separator before any country code | Verified via `tests/unit.test.js` (`5552345678` rejected; `ISBN 9780134685991` allowed) |
-| **QA-03** | Tight layout on `320px` mobile screens for 2-column `.stat-card` and `<select>` wrappers | Fixed padding/icon sizing and missing `min-width: 0` on `.form-control` and mobile `.select-wrap` (`css/styles.css`) | Added `min-width: 0; max-width: 100%;` on `.form-control`, mobile `.select-wrap` shrink rule, and compact `@media (max-width: 479px)` sizing | Audited CSS rules; pending live mobile viewport screenshot |
-| **QA-04** | Stale `"Undo"` toast and validation state persisted across **Reset Sample Data**; `date.max` did not refresh past midnight | `handleResetSampleData()` didn't clear `#toast-region` or `touchedFields`/`hasSubmittedOnce` (`js/app.js`) | Cleared toasts and validation tracking on reset; updated `els.itemDate.max` on submit | Verified toast clearing on reset in `tests/ui.test.js` |
-
-### Part B: Bugs Found During Classmate Testing (To Be Recorded Live)
-
-| Bug ID | Reported By (Tester #) | Task | Description & Steps to Reproduce | Fix Applied | Re-Tested? |
+| ID | Feature Area | Steps to Execute | Expected Result | Automated Check (`tests/`) | Individual Manual Result |
 |---|---|---|---|---|---|
-| **UAT-01** | _[Tester #]_ | _[Task]_ | _[Describe exact issue observed]_ | _[File & change summary]_ | [ ] Yes / [ ] No |
-| **UAT-02** | _[Tester #]_ | _[Task]_ | _[Describe exact issue observed]_ | _[File & change summary]_ | [ ] Yes / [ ] No |
-| **UAT-03** | _[Tester #]_ | _[Task]_ | _[Describe exact issue observed]_ | _[File & change summary]_ | [ ] Yes / [ ] No |
+| **M-01** | Initial Load & 10 Sample Items | Open app after resetting sample data. | 10 sample cards render; stats `10 / 5 / 4 / 1`; 0 console errors. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-02** | Empty Form Validation | Click **Submit Report** blank. | Blocked; summary banner + 7 field errors; focus moves to first invalid input. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-03** | Email-Only & Phone Rejection | Enter `555-123-4567` in Contact Email; test `Call 555-987-6543` in Description. | Both rejected with email-only / no-phone-number errors. | Passed (`tests/unit.test.js`, `tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-04** | Invalid Email & Future Date | Enter `invalid@email` and tomorrow's date. | Blocked with clear email and date errors. | Passed (`tests/unit.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-05** | Add New Lost Item | Submit valid Lost report with `.edu` email. | Card added at top; **Total** and **Lost** increment by `1`. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-06** | Add New Found Item | Submit valid Found report with `.edu` email. | Card added; **Total** and **Found** increment by `1`. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-07** | Search by Item Name | Type `"AirPods"` in search bar. | Only matching card(s) appear; clear (`×`) button works. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-08** | Search by Description | Clear search, then type `"paracord"`. | Only `Navy North Face Borealis Backpack` appears. | Passed (`tests/unit.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-09** | Filter by Status | Click `Lost`, `Found`, `Returned`, `All` pills. | Card grid and counts match each active status filter. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-10** | Category Filter & Empty State | Select `Electronics`, then `Other`. | `Electronics` filters accurately; `Other` shows empty state + **Clear Search & Filters**. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-11** | Mark as Returned & Undo | Click **Mark as Returned** on an active card; test **Undo**; re-mark. | `Returned` badge + disabled button; **Returned** +1; Undo reverts cleanly. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-12** | `localStorage` Refresh Persistence | Reload browser (`F5`) after adding and returning items. | Added items, returned status, and stats persist across refresh. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-13** | Reset Sample Data Dialog | Click **Reset Sample Data** -> **Cancel**, then **Reset Items**. | Cancel preserves state; Confirm restores `10 / 5 / 4 / 1`. | Passed (`tests/ui.test.js`, live Chromium) | `[ ] Pass / [ ] Fail` *(Not provided)* |
+| **M-14** | Mobile Responsiveness & Console | Test `375×812` and `320×568` viewports + DevTools Console. | No horizontal overflow; readable layout; 0 console/404 errors. | Passed in Chromium & DevTools (`0px` overflow at `375px` & `320px`; `No Issues` in `evidence/09-browser-console.png`) | `[ ] Pass / [ ] Fail` *(Not provided)* |
 
 ---
 
-## 6. How to Record Genuine Testing Evidence for OFED Step 3
+## 3. Three Completed Classmate Testing Sessions (Human UAT)
 
-To document authentic, verifiable user testing evidence for your submission:
+- **Overall Human Testing Summary**: **COMPLETED** — All three classmates tested the live Campus Lost & Found website and **reported no problems** (`No improvements were reported.`).
+- **Automated verification (separate from human testing)**: 12/12 tests passed (`tests/unit.test.js`, `tests/ui.test.js`).
 
-1. **Take Dated Screenshots (Saved Locally, e.g. in an `evidence/` folder)**:
-   - Initial load showing the 10 sample items and `10 / 5 / 4 / 1` dashboard counters.
-   - Validation error state after submitting an empty form or entering a phone number.
-   - Newly added Lost and Found cards alongside updated dashboard statistics.
-   - Search results and Empty State (`No matching items found`).
-   - A card marked as `Returned`, plus browser **DevTools -> Application -> Local Storage** (`campus_lost_found_items_v1`) before and after page refresh.
-   - Mobile view (`375px` width in DevTools Device Toolbar or a real smartphone screenshot) and an open **DevTools -> Console** tab showing zero errors.
-2. **Capture Real Classmate Sessions**:
-   - Record the date/time and browser/device used by Tester 1, Tester 2, and Tester 3 (e.g., Chrome on Windows, Safari on iOS).
-   - Write down what each classmate actually struggled with, misunderstood, or suggested in Section 4 **without** editing their comments to sound artificially positive.
-3. **Include Automated Test Output**:
-   - Run `node --test tests/unit.test.js tests/ui.test.js` and save or screenshot the terminal output alongside your manual checklist results.
+| Tester | App Tested | Overall User Feedback Status | Reported Outcome | Individual Metadata & Task Results | UAT Record |
+|---|---|---|---|---|---|
+| **Tester 1** | Live Campus Lost & Found website | **COMPLETED** | No problems reported. | Not provided | [evidence/UAT-Tester-1.md](evidence/UAT-Tester-1.md) |
+| **Tester 2** | Live Campus Lost & Found website | **COMPLETED** | No problems reported. | Not provided | [evidence/UAT-Tester-2.md](evidence/UAT-Tester-2.md) |
+| **Tester 3** | Live Campus Lost & Found website | **COMPLETED** | No problems reported. | Not provided | [evidence/UAT-Tester-3.md](evidence/UAT-Tester-3.md) |
+
+### Tester Session 1 — [evidence/UAT-Tester-1.md](evidence/UAT-Tester-1.md)
+
+- **Status**: **COMPLETED** — Reported outcome: **No problems reported.**
+- **Metadata (`Tester Identifier`, `Test Date`, `Device`, `Browser`)**: Not provided.
+- **Feedback**: The tester reported no problems during their testing.
+- **Suggested Improvements**: No improvements were reported.
+
+### Tester Session 2 — [evidence/UAT-Tester-2.md](evidence/UAT-Tester-2.md)
+
+- **Status**: **COMPLETED** — Reported outcome: **No problems reported.**
+- **Metadata (`Tester Identifier`, `Test Date`, `Device`, `Browser`)**: Not provided.
+- **Feedback**: The tester reported no problems during their testing.
+- **Suggested Improvements**: No improvements were reported.
+
+### Tester Session 3 — [evidence/UAT-Tester-3.md](evidence/UAT-Tester-3.md)
+
+- **Status**: **COMPLETED** — Reported outcome: **No problems reported.**
+- **Metadata (`Tester Identifier`, `Test Date`, `Device`, `Browser`)**: Not provided.
+- **Feedback**: The tester reported no problems during their testing.
+- **Suggested Improvements**: No improvements were reported.
+
+---
+
+## 4. UAT Feedback Summary Table (Genuine Observations Only)
+
+| Tester Number | UAT Record | Status | Issue Found | Suggested Improvement |
+|---|---|---|---|---|
+| Tester 1 | [evidence/UAT-Tester-1.md](evidence/UAT-Tester-1.md) | **COMPLETED** | The tester reported no problems during their testing. | No improvements were reported. |
+| Tester 2 | [evidence/UAT-Tester-2.md](evidence/UAT-Tester-2.md) | **COMPLETED** | The tester reported no problems during their testing. | No improvements were reported. |
+| Tester 3 | [evidence/UAT-Tester-3.md](evidence/UAT-Tester-3.md) | **COMPLETED** | The tester reported no problems during their testing. | No improvements were reported. |
+
+---
+
+## 5. Two Most Important Problems Observed, Fixes & Retest Results
+
+> Note: All three classmates reported no additional problems during live testing, so the two genuine problems documented below are the two technical/QA defects identified and resolved prior to UAT.
+
+### Part A: Two Most Important Problems Identified & Fixed (Verified)
+
+1. **Problem 1 (`QA-02`) — Phone-Number Regex Gap vs. 13-Digit Textbook ISBN False Positive (`js/validation.js`)**
+   - **How Observed**: QA audit and automated unit testing revealed that `PHONE_PATTERN` missed unhyphenated 10-digit phone numbers (e.g., `5552345678`) in item descriptions, and an initial regex update caused a test failure in `tests/unit.test.js` by falsely flagging 13-digit ISBNs (`ISBN 9780134685991`) as a 3-digit country code + 10-digit phone number.
+   - **Fix Applied**: Updated `PHONE_PATTERN` in `js/validation.js` to require either `+` or a separator (`[\s.-]`) before any country code while matching 10-digit phone numbers with boundary checks (`(?:^|[^\d])...(?=$|[^\d])`).
+   - **Retest Result**: **Passed** — `node --test tests/unit.test.js tests/ui.test.js` (`12/12` passing), confirming `5552345678` is rejected and `ISBN 9780134685991` is accepted.
+
+2. **Problem 2 (`QA-01`) — Missing `/favicon.ico` `404` Error on Live Server Load (`index.html`)**
+   - **How Observed**: Observed directly in the local HTTP server log during initial browser page load at `17:46:23`: `code 404, message File not found — "GET /favicon.ico HTTP/1.1" 404 -`.
+   - **Fix Applied**: Added an inline SVG data-URI `<link rel="icon">` in `index.html` (`<head>`).
+   - **Retest Result**: **Passed** — Subsequent browser page loads in the local HTTP server log (`17:49:07`, `17:56:58`) and live headless Chromium run on `https://mokshith1222.github.io/ofed-internship-project/` served all assets with **zero** `404` entries, and `tests/ui.test.js` asserts `rel="icon"` presence.
+
+*Additional QA fixes verified in code/tests*: `QA-03` (`< 480px` mobile CSS spacing & `min-width: 0` on inputs/selects in `css/styles.css` — verified `0px` overflow at `375×812` and `320×568` in headless Chromium, see `evidence/08-mobile-view.png`) and `QA-04` (clearing stale Undo toasts and validation tracking on **Reset Sample Data**, plus refreshing `itemDate.max` on submit in `js/app.js` — passed in `tests/ui.test.js` and live Chromium).
+
+### Part B: Classmate UAT Issues & Retests (Completed)
+
+| Bug ID | Reported By | Task | Issue Observed | Fix Applied | Retest Result |
+|---|---|---|---|---|---|
+| **None** | Testers 1, 2, and 3 | Live website testing | All three classmates reported no problems during their testing. | No fixes required | N/A |
+
+---
+
+## 6. Evidence & Updating Notes
+
+1. Individual classmate UAT records are maintained in [evidence/UAT-Tester-1.md](evidence/UAT-Tester-1.md), [evidence/UAT-Tester-2.md](evidence/UAT-Tester-2.md), and [evidence/UAT-Tester-3.md](evidence/UAT-Tester-3.md).
+2. All 9 screenshots (`01-homepage.png`–`09-browser-console.png`) and `demo-60s.mp4` (`60.0s`) are verified complete in [evidence/EVIDENCE_CHECKLIST.md](evidence/EVIDENCE_CHECKLIST.md).
+3. Re-run `node --test tests/unit.test.js tests/ui.test.js` after any future code edits and keep [SUBMISSION_DRAFT.md](SUBMISSION_DRAFT.md) aligned.
